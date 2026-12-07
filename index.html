@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station 761 — Daily Ops &amp; Pickup Alert Report (12/07/2026)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111827;
+    --card-2: #1e293b;
+    --border: #273449;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --purple: #8b5cf6;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --orange: #f97316;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 20px 16px 48px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #111827 65%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 18px;
+  }
+  .brand-kicker {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a78bfa;
+    font-weight: 700;
+  }
+  h1 {
+    margin: 4px 0 2px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .sub-meta { font-size: 13px; color: var(--muted); }
+  .kpi-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .kpi-pill {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: right;
+  }
+  .kpi-pill .val { font-size: 18px; font-weight: 800; color: #fff; display: block; }
+  .kpi-pill .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .gauges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .gauge-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 14px 16px;
+    text-align: center;
+  }
+  .gauge-svg { width: 150px; height: 90px; display: block; margin: 0 auto; }
+  .gauge-label { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #e2e8f0; margin-top: 2px; }
+  .gauge-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .alerts-banner {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-left: 5px solid var(--red);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .alerts-banner h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fca5a5;
+  }
+  .alerts-banner ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #f8fafc; }
+  .alerts-banner li { margin-bottom: 4px; }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    padding: 9px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(39, 52, 73, 0.55);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tfoot td {
+    border-top: 2px solid var(--border);
+    font-weight: 800;
+    background: rgba(30, 41, 59, 0.55);
+    color: #ffffff;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; white-space: nowrap; }
+  .muted { color: var(--muted); }
+  .rt-cell { font-size: 14px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .badge-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+  .badge-yellow { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.5); }
+  .badge-green { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+  .reason-txt { font-size: 12px; color: var(--muted); margin-left: 6px; }
+
+  .flex-tag {
+    display: inline-block;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px dashed rgba(239, 68, 68, 0.55);
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+
+  .pu-bar-wrap { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  .pu-bar-bg { width: 56px; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+  .pu-bar-fill { height: 100%; border-radius: 99px; }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #ffffff;
+  }
+
+  .route-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .alert-border-red { border-left-color: var(--red); }
+  .alert-border-yellow { border-left-color: var(--yellow); }
+  .alert-border-green { border-left-color: var(--green); }
+
+  .route-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rc-title { font-size: 15px; font-weight: 800; margin-left: 6px; color: #fff; }
+  .rc-driver { font-size: 13.5px; color: #cbd5e1; margin-left: 4px; }
+  .rc-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
+  .rc-meta strong { color: #e2e8f0; }
+
+  .type-pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .type-sch { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .type-fdo { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+  .type-nap { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+
+  .flag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .flag-early { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+  .flag-tight { background: rgba(249, 115, 22, 0.22); color: #fdba74; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+  .hidden { display: none !important; }
+
+  @media print {
+    body { background: #ffffff; color: #0f172a; padding: 0; }
+    .filter-bar { display: none; }
+    header, .gauge-card, .panel, .route-card { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+    h1, h2, .rc-title, .kpi-pill .val { color: #0f172a; }
+    .muted, .sub-meta, .rc-meta { color: #475569; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="brand-kicker">C&amp;S Delivery Service, Inc. · Station 761 · SA# 308508</div>
+      <h1>Daily Operations &amp; Pickup Alert Report</h1>
+      <div class="sub-meta">Monday, December 7, 2026 · Updated 8:26 AM CST · 13 Routes Tracked</div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-pill">
+        <span class="val">994</span>
+        <span class="lbl">Delivery Stops</span>
+      </div>
+      <div class="kpi-pill">
+        <span class="val">1,574</span>
+        <span class="lbl">Packages (1.58/stop)</span>
+      </div>
+      <div class="kpi-pill">
+        <span class="val">66</span>
+        <span class="lbl">Total Pickups</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="gauges-grid">
+    
+    <div class="gauge-card">
+      <svg viewBox="0 0 140 85" class="gauge-svg" aria-label="ASSIGNED ROUTES">
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#8b5cf6" stroke-width="13" stroke-linecap="round"
+              stroke-dasharray="117.5 169.7"/>
+        <text x="70" y="64" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="800">9/13</text>
+      </svg>
+      <div class="gauge-label">ASSIGNED ROUTES</div>
+      <div class="gauge-sub">4 Flex (123, 126, 131, 134)</div>
+    </div>
+    <div class="gauge-card">
+      <svg viewBox="0 0 140 85" class="gauge-svg" aria-label="PICKUP COVERAGE">
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#f59e0b" stroke-width="13" stroke-linecap="round"
+              stroke-dasharray="130.6 169.7"/>
+        <text x="70" y="64" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="800">77%</text>
+      </svg>
+      <div class="gauge-label">PICKUP COVERAGE</div>
+      <div class="gauge-sub">51 Assigned · 15 Flex PUs</div>
+    </div>
+    <div class="gauge-card">
+      <svg viewBox="0 0 140 85" class="gauge-svg" aria-label="FLEX / OPEN RISK">
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#ef4444" stroke-width="13" stroke-linecap="round"
+              stroke-dasharray="38.6 169.7"/>
+        <text x="70" y="64" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="800">15 PUs</text>
+      </svg>
+      <div class="gauge-label">FLEX / OPEN RISK</div>
+      <div class="gauge-sub">Routes 123 (10), 126 (4), 134 (1)</div>
+    </div>
+    <div class="gauge-card">
+      <svg viewBox="0 0 140 85" class="gauge-svg" aria-label="TIGHT WINDOWS (≤2h)">
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+        <path d="M 16 74 A 54 54 0 0 1 124 74" fill="none" stroke="#f97316" stroke-width="13" stroke-linecap="round"
+              stroke-dasharray="72.0 169.7"/>
+        <text x="70" y="64" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="800">28 PUs</text>
+      </svg>
+      <div class="gauge-label">TIGHT WINDOWS (≤2h)</div>
+      <div class="gauge-sub">11 Early Cutoffs (≤15:30)</div>
+    </div>
+  </div>
+
+  <div class="alerts-banner">
+    <h2>Priority Dispatch Alerts</h2>
+    <ul>
+      <li><strong>Flex Driver Coverage Needed (15 Pickups):</strong> Route <strong>123</strong> (10 pickups, 7 tight windows), Route <strong>126</strong> (4 pickups, Medical City closes 15:00), and Route <strong>134</strong> (1 residential pickup).</li>
+      <li><strong>Earliest Cutoffs (≤ 14:30):</strong> <strong>14:00</strong> Rt 139 Speqtrum Aerospace (1000 Pennsylvania Ave) · <strong>14:30</strong> Rt 138 Team Health (1265 New York Ave) · <strong>14:30</strong> Rt 146 All From 1 Supply (5904 E Berry St, opens 13:30).</li>
+      <li><strong>Peak Afternoon Crunch (14:00–17:00):</strong> <strong>28 of 66 pickups</strong> have ≤ 2-hour windows, concentrated on Routes <strong>146</strong> (15 PUs), <strong>123</strong> (10 PUs), and <strong>155</strong> (6 PUs).</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Station 761 — 13-Route Summary</h2>
+      <span class="sub-meta">Excludes other-terminal duplicates (123 Edward Martinez, 126_a Tyren Broadus, 127 Lawrence Alexander)</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>CSV ID</th>
+            <th>Driver</th>
+            <th class="num">Stops</th>
+            <th class="num">Packages</th>
+            <th class="num">Pkgs/Stop</th>
+            <th class="num">Pickups</th>
+            <th class="num">Earliest Close</th>
+            <th>Pickup Alert</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr data-alert="YELLOW" data-flex="false">
+        <td class="rt-cell"><strong>122</strong></td>
+        <td class="muted">122</td>
+        <td><span class="">Datavious Striblen</span></td>
+        <td class="num">16</td>
+        <td class="num">39</td>
+        <td class="num muted">2.44</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>3</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:20%;background:#f59e0b;"></div></div>
+          </div>
+        </td>
+        <td class="num">16:30</td>
+        <td><span class="badge badge-yellow">YELLOW</span> <span class="reason-txt">Moderate / Tight Windows</span></td>
+      </tr>
+      <tr data-alert="RED" data-flex="true">
+        <td class="rt-cell"><strong>123</strong></td>
+        <td class="muted">—</td>
+        <td><span class="flex-tag">Flex Driver</span></td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num muted">—</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>10</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:67%;background:#ef4444;"></div></div>
+          </div>
+        </td>
+        <td class="num">15:30</td>
+        <td><span class="badge badge-red">RED</span> <span class="reason-txt">Flex Driver (10 PUs)</span></td>
+      </tr>
+      <tr data-alert="RED" data-flex="true">
+        <td class="rt-cell"><strong>126</strong></td>
+        <td class="muted">—</td>
+        <td><span class="flex-tag">Flex Driver</span></td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num muted">—</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>4</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:27%;background:#ef4444;"></div></div>
+          </div>
+        </td>
+        <td class="num">15:00</td>
+        <td><span class="badge badge-red">RED</span> <span class="reason-txt">Flex Driver (4 PUs)</span></td>
+      </tr>
+      <tr data-alert="YELLOW" data-flex="false">
+        <td class="rt-cell"><strong>127</strong></td>
+        <td class="muted">0127</td>
+        <td><span class="">Jerrylee Camacho</span></td>
+        <td class="num">151</td>
+        <td class="num">206</td>
+        <td class="num muted">1.36</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>4</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:27%;background:#f59e0b;"></div></div>
+          </div>
+        </td>
+        <td class="num">18:00</td>
+        <td><span class="badge badge-yellow">YELLOW</span> <span class="reason-txt">Moderate / Tight Windows</span></td>
+      </tr>
+      <tr data-alert="GREEN" data-flex="false">
+        <td class="rt-cell"><strong>130</strong></td>
+        <td class="muted">130</td>
+        <td><span class="">Jose Garcia</span></td>
+        <td class="num">112</td>
+        <td class="num">204</td>
+        <td class="num muted">1.82</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>3</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:20%;background:#22c55e;"></div></div>
+          </div>
+        </td>
+        <td class="num">18:00</td>
+        <td><span class="badge badge-green">GREEN</span> <span class="reason-txt">Low Load</span></td>
+      </tr>
+      <tr data-alert="GREEN" data-flex="true">
+        <td class="rt-cell"><strong>131</strong></td>
+        <td class="muted">—</td>
+        <td><span class="flex-tag">Flex Driver</span></td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num muted">—</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>0</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:0%;background:#22c55e;"></div></div>
+          </div>
+        </td>
+        <td class="num">—</td>
+        <td><span class="badge badge-green">GREEN</span> <span class="reason-txt">No Pickups</span></td>
+      </tr>
+      <tr data-alert="RED" data-flex="true">
+        <td class="rt-cell"><strong>134</strong></td>
+        <td class="muted">—</td>
+        <td><span class="flex-tag">Flex Driver</span></td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num muted">—</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>1</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:7%;background:#ef4444;"></div></div>
+          </div>
+        </td>
+        <td class="num">19:00</td>
+        <td><span class="badge badge-red">RED</span> <span class="reason-txt">Flex Driver (1 PUs)</span></td>
+      </tr>
+      <tr data-alert="YELLOW" data-flex="false">
+        <td class="rt-cell"><strong>138</strong></td>
+        <td class="muted">138</td>
+        <td><span class="">Ryan Huffaker</span></td>
+        <td class="num">141</td>
+        <td class="num">190</td>
+        <td class="num muted">1.35</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>3</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:20%;background:#f59e0b;"></div></div>
+          </div>
+        </td>
+        <td class="num">14:30</td>
+        <td><span class="badge badge-yellow">YELLOW</span> <span class="reason-txt">Moderate / Tight Windows</span></td>
+      </tr>
+      <tr data-alert="RED" data-flex="false">
+        <td class="rt-cell"><strong>139</strong></td>
+        <td class="muted">139</td>
+        <td><span class="">Jesus Pasos</span></td>
+        <td class="num">112</td>
+        <td class="num">239</td>
+        <td class="num muted">2.13</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>10</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:67%;background:#ef4444;"></div></div>
+          </div>
+        </td>
+        <td class="num">14:00</td>
+        <td><span class="badge badge-red">RED</span> <span class="reason-txt">High Volume (10 PUs)</span></td>
+      </tr>
+      <tr data-alert="RED" data-flex="false">
+        <td class="rt-cell"><strong>146</strong></td>
+        <td class="muted">146</td>
+        <td><span class="">Davion Oliver</span></td>
+        <td class="num">114</td>
+        <td class="num">205</td>
+        <td class="num muted">1.80</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>15</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:100%;background:#ef4444;"></div></div>
+          </div>
+        </td>
+        <td class="num">14:30</td>
+        <td><span class="badge badge-red">RED</span> <span class="reason-txt">High Volume (15 PUs)</span></td>
+      </tr>
+      <tr data-alert="YELLOW" data-flex="false">
+        <td class="rt-cell"><strong>151</strong></td>
+        <td class="muted">151</td>
+        <td><span class="">Jose Mendoza</span></td>
+        <td class="num">90</td>
+        <td class="num">132</td>
+        <td class="num muted">1.47</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>5</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:33%;background:#f59e0b;"></div></div>
+          </div>
+        </td>
+        <td class="num">17:00</td>
+        <td><span class="badge badge-yellow">YELLOW</span> <span class="reason-txt">Moderate / Tight Windows</span></td>
+      </tr>
+      <tr data-alert="GREEN" data-flex="false">
+        <td class="rt-cell"><strong>154</strong></td>
+        <td class="muted">154</td>
+        <td><span class="">Noe Rosales</span></td>
+        <td class="num">152</td>
+        <td class="num">185</td>
+        <td class="num muted">1.22</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>2</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:13%;background:#22c55e;"></div></div>
+          </div>
+        </td>
+        <td class="num">18:00</td>
+        <td><span class="badge badge-green">GREEN</span> <span class="reason-txt">Low Load</span></td>
+      </tr>
+      <tr data-alert="YELLOW" data-flex="false">
+        <td class="rt-cell"><strong>155</strong></td>
+        <td class="muted">155</td>
+        <td><span class="">Mark Francis</span></td>
+        <td class="num">106</td>
+        <td class="num">174</td>
+        <td class="num muted">1.64</td>
+        <td class="num">
+          <div class="pu-bar-wrap">
+            <span><strong>6</strong></span>
+            <div class="pu-bar-bg"><div class="pu-bar-fill" style="width:40%;background:#f59e0b;"></div></div>
+          </div>
+        </td>
+        <td class="num">15:30</td>
+        <td><span class="badge badge-yellow">YELLOW</span> <span class="reason-txt">Moderate / Tight Windows</span></td>
+      </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Total (13 Routes: 9 Assigned / 4 Flex)</td>
+            <td class="num">994</td>
+            <td class="num">1,574</td>
+            <td class="num">1.58</td>
+            <td class="num">66</td>
+            <td class="num">14:00</td>
+            <td>5 Red Alerts</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel-head" style="margin-bottom:10px;">
+    <h2 style="margin:0;font-size:17px;">Pickups by Route (Sorted by Open Time)</h2>
+    <div class="filter-bar" style="margin:0;">
+      <button class="filter-btn active" onclick="filterRoutes('all', this)">All Routes (12)</button>
+      <button class="filter-btn" onclick="filterRoutes('red', this)">Red Alerts (5)</button>
+      <button class="filter-btn" onclick="filterRoutes('flex', this)">Flex Only (3)</button>
+      <button class="filter-btn" onclick="filterRoutes('early', this)">Early Cutoffs ≤15:30</button>
+    </div>
+  </div>
+
+  <div id="pickup-sections">
+    
+    <section class="route-card alert-border-yellow" data-alert="YELLOW" data-flex="false" data-early="false">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-yellow">YELLOW</span>
+          <span class="rc-title">Route 122</span>
+          <span class="rc-driver">— Datavious Striblen</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>3</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>16:30</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>16</strong> stops / <strong>39</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>15:30</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>JOHN PETER SMITH HOSPITAL <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">1500 S MAIN ST</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>16:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>COOK-CHILDRENS MEDICAL CENTER <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">801 7TH AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>16:30</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>COOK CHILDREN&#x27;S/HOME HEALTH <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">1101 West Vickery Blvd.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-red" data-alert="RED" data-flex="true" data-early="true">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-red">RED</span>
+          <span class="rc-title">Route 123</span>
+          <span class="rc-driver">— <span class="flex-tag">Flex Driver</span></span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>10</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>15:30</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>0</strong> stops / <strong>0</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>08:00</strong></td>
+            <td class="mono">15:30</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>MICRO MOLD PLASTICS USA <span class="flag flag-early">EARLY CUTOFF</span></td>
+            <td class="muted">2314 ludelle st</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>11:00</strong></td>
+            <td class="mono">16:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">5</td>
+            <td>SUPERIOR PLASTICS </td>
+            <td class="muted">2412 CHESTER STREET</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>13:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">2</td>
+            <td>TOOLING MATERIALS </td>
+            <td class="muted">2402 Ludelle</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">15:45</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>MODE/RENFRO FOODS UNDO <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">815 STELLA ST</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">16:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>XS SIGHT SYSTEMS INC <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">2405 LUDELLE ST</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>SOUTHWEST COMMERCIAL PRODUCTS <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">2407 Ludelle St</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>TEXAS LEATHER TRIM <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">2422 BLUE SMOKE CT S</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>JUSTIN BRANDS <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">610 W DAGGETT AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:30</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>GRAINGER #191 <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">300 W VICKERY BLVD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:30</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>BAILEY HYDRAULICS <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">1931 BOMAR AVE</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-red" data-alert="RED" data-flex="true" data-early="true">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-red">RED</span>
+          <span class="rc-title">Route 126</span>
+          <span class="rc-driver">— <span class="flex-tag">Flex Driver</span></span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>4</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>15:00</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>0</strong> stops / <strong>0</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>08:00</strong></td>
+            <td class="mono">15:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>Medical City Fort Worth <span class="flag flag-early">EARLY CUTOFF</span></td>
+            <td class="muted">900 8TH AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>BAYLOR HEALTH CARE S      S865 </td>
+            <td class="muted">1400 8TH AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>11:00</strong></td>
+            <td class="mono">22:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>ETHICON VISTASEAL </td>
+            <td class="muted">900 8TH AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>11:00</strong></td>
+            <td class="mono">22:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>ETHICON VISTASEAL </td>
+            <td class="muted">900 8TH AVE</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-yellow" data-alert="YELLOW" data-flex="false" data-early="false">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-yellow">YELLOW</span>
+          <span class="rc-title">Route 127</span>
+          <span class="rc-driver">— Jerrylee Camacho</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>4</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>18:00</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>151</strong> stops / <strong>206</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Residential / Unnamed </td>
+            <td class="muted">2700 Meadowbrook Dr</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>10:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-nap">NAP</span></td>
+            <td class="num">0</td>
+            <td>WALGREENS </td>
+            <td class="muted">4200 E LANCASTER AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>12:30</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Lancaster Specialty Pharmacy </td>
+            <td class="muted">2532 Oakland Blvd</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>POSTAL ANNEX </td>
+            <td class="muted">1201 OAKLAND BLVD</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-green" data-alert="GREEN" data-flex="false" data-early="false">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-green">GREEN</span>
+          <span class="rc-title">Route 130</span>
+          <span class="rc-driver">— Jose Garcia</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>3</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>18:00</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>112</strong> stops / <strong>204</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>07:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>PELI BIOTHERMAL JNJ </td>
+            <td class="muted">1450 8th Ave</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>08:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>TEXAS RETINA </td>
+            <td class="muted">1101 6TH AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>16:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>BAYLOR HEALTH ENTERPRISES <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">1250 8TH AVE</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-red" data-alert="RED" data-flex="true" data-early="false">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-red">RED</span>
+          <span class="rc-title">Route 134</span>
+          <span class="rc-driver">— <span class="flex-tag">Flex Driver</span></span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>1</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>19:00</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>0</strong> stops / <strong>0</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Residential / Unnamed </td>
+            <td class="muted">3613 San Rose Dr</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-yellow" data-alert="YELLOW" data-flex="false" data-early="true">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-yellow">YELLOW</span>
+          <span class="rc-title">Route 138</span>
+          <span class="rc-driver">— Ryan Huffaker</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>3</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>14:30</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>141</strong> stops / <strong>190</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>08:30</strong></td>
+            <td class="mono">14:30</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Team Health <span class="flag flag-early">EARLY CUTOFF</span></td>
+            <td class="muted">1265 New York Avenue</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Residential / Unnamed </td>
+            <td class="muted">2344 Old Leonard St</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>SPARKLES RHINESTONES </td>
+            <td class="muted">2840 Bryan Ave</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-red" data-alert="RED" data-flex="false" data-early="true">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-red">RED</span>
+          <span class="rc-title">Route 139</span>
+          <span class="rc-driver">— Jesus Pasos</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>10</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>14:00</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>112</strong> stops / <strong>239</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>07:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>PELI BIOTHERMAL JNJ </td>
+            <td class="muted">1650 WEST ROSEDALE STE 220,</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>08:00</strong></td>
+            <td class="mono">14:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Speqtrum Aerospace <span class="flag flag-early">EARLY CUTOFF</span></td>
+            <td class="muted">1000 Pennsylvania Ave.</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>08:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>WAYFAIR RETURNS </td>
+            <td class="muted">700 W Vickery Blvd</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Residential / Unnamed </td>
+            <td class="muted">829 W Daggett Ave</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>10:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>WALGREENS 16505* </td>
+            <td class="muted">1050 W ROSEDALE ST STE 100</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">15:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>RPD LTD <span class="flag flag-early">EARLY CUTOFF</span> <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">428 HEMPHILL ST</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">16:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>FASTENER SPECIALTY <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">809 W VICKERY BLVD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>RECEPT 1 </td>
+            <td class="muted">800 8TH AVE STE 130</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>FASTENER SPECIALTY INC </td>
+            <td class="muted">809 West Vickery Boulevard</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>WALGREENS 16505* <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">1050 W ROSEDALE ST</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-red" data-alert="RED" data-flex="false" data-early="true">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-red">RED</span>
+          <span class="rc-title">Route 146</span>
+          <span class="rc-driver">— Davion Oliver</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>15</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>14:30</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>114</strong> stops / <strong>205</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>08:30</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>TDCJ </td>
+            <td class="muted">4836 Carey Street</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Residential / Unnamed </td>
+            <td class="muted">5553 Eagle Point Dr</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>11:00</strong></td>
+            <td class="mono">15:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>MODERN LANTERN <span class="flag flag-early">EARLY CUTOFF</span></td>
+            <td class="muted">3819 E LOOP 820 S</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>11:00</strong></td>
+            <td class="mono">16:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">3</td>
+            <td>GUNTNER US LLC </td>
+            <td class="muted">5101 village creek rd</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>13:00</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>HOLY LAND IMPORTS OF AMERICA </td>
+            <td class="muted">4555 VILLAGE CREEK ROAD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>13:30</strong></td>
+            <td class="mono">14:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>ALL FROM 1 SUPPLY <span class="flag flag-early">EARLY CUTOFF</span> <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">5904 E BERRY ST</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">15:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>AERO COMPONENTS INC <span class="flag flag-early">EARLY CUTOFF</span> <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">5124 KALTENBRUN RD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">16:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>PARIS BUSINESS FORMS <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">5142 BRUSH CREEK RD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">16:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>AVYNA RELOCATING. <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">3865 E LOOP 820 S</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>DALWORTH MACHINE PRODUCTS  INC <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">5136 SAUNDERS RD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">16:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>R CON <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">5031 Martin Luther King Jr Fwy</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>HAMAR INDUSTRIES, INC <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">5216 DAVID STRICKLAND RD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:30</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>ACTIVE IMPRESSIONS, LP <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">4581 VILLAGE CREEK RD</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:30</strong></td>
+            <td class="mono">17:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>H2TRONICS INC <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">5124 BRUSHCREEK RD.</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:30</strong></td>
+            <td class="mono">18:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>ZYMBUX OFFROAD RV &amp; BIKE PARTS </td>
+            <td class="muted">5872 E BERRY ST</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-yellow" data-alert="YELLOW" data-flex="false" data-early="false">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-yellow">YELLOW</span>
+          <span class="rc-title">Route 151</span>
+          <span class="rc-driver">— Jose Mendoza</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>5</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>17:00</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>90</strong> stops / <strong>132</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>07:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>PELI BIOTHERMAL JNJ </td>
+            <td class="muted">3048 Pecos St</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>08:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>MARSHALLS 1174 </td>
+            <td class="muted">2748 RENAISSANCE SQ</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Residential / Unnamed </td>
+            <td class="muted">4509 Pecos St</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>13:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">5</td>
+            <td>WALMART PHARMACY </td>
+            <td class="muted">2900 RENAISSANCE SQUARE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>15:00</strong></td>
+            <td class="mono">17:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>SHOE CARNIVAL STORE 474 <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">2738 RENAISSANCE SQ</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-green" data-alert="GREEN" data-flex="false" data-early="false">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-green">GREEN</span>
+          <span class="rc-title">Route 154</span>
+          <span class="rc-driver">— Noe Rosales</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>2</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>18:00</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>152</strong> stops / <strong>185</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>08:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Amazon </td>
+            <td class="muted">5548 FITZHUGH AVE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>09:00</strong></td>
+            <td class="mono">19:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Residential / Unnamed </td>
+            <td class="muted">4908 E Rosedale St</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="route-card alert-border-yellow" data-alert="YELLOW" data-flex="false" data-early="true">
+      <div class="route-card-head">
+        <div>
+          <span class="badge badge-yellow">YELLOW</span>
+          <span class="rc-title">Route 155</span>
+          <span class="rc-driver">— Mark Francis</span>
+        </div>
+        <div class="rc-meta">
+          <span><strong>6</strong> Pickups</span>
+          <span>·</span>
+          <span>Earliest Close: <strong>15:30</strong></span>
+          <span>·</span>
+          <span>Delivery: <strong>106</strong> stops / <strong>174</strong> pkgs</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="pu-table">
+          <thead>
+            <tr>
+              <th>Open</th>
+              <th>Close</th>
+              <th>Type</th>
+              <th class="num">Pkgs</th>
+              <th>Shipper</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="mono"><strong>07:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>Health &amp; Human Services </td>
+            <td class="muted">1501 Circle Dr. Ste 360</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>07:00</strong></td>
+            <td class="mono">18:00</td>
+            <td><span class="type-pill type-fdo">FDO</span></td>
+            <td class="num">1</td>
+            <td>PELI BIOTHERMAL JNJ </td>
+            <td class="muted">3708 BRAMBLETON PLACE</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>13:30</strong></td>
+            <td class="mono">15:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>BRANDING MERCHANDISE <span class="flag flag-early">EARLY CUTOFF</span> <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">3130 SABINE STREET, SUITE A</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">15:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>GOODWILL INDUSTRIES (FT WORTH) <span class="flag flag-early">EARLY CUTOFF</span> <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">2514 MANSFIELD HWY</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">15:30</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>X-RAY SALES &amp; SERVICE <span class="flag flag-early">EARLY CUTOFF</span> <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">2530 MANSFIELD HWY</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>14:00</strong></td>
+            <td class="mono">16:00</td>
+            <td><span class="type-pill type-sch">SCH</span></td>
+            <td class="num">0</td>
+            <td>SAMSILL CORP <span class="flag flag-tight">≤2h WINDOW</span></td>
+            <td class="muted">4301 MANSFIELD HIGHWAY</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Station 761 Operations Snapshot · 12/07/2026 · Sources: Daily Driver Productivity Report (4) &amp; Pickup Manifest (08:26 AM) · Route 131 has 0 pickups.
+  </footer>
+</div>
+
+<script>
+  function filterRoutes(mode, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#pickup-sections .route-card').forEach(card => {
+      const alert = card.getAttribute('data-alert');
+      const isFlex = card.getAttribute('data-flex') === 'true';
+      const hasEarly = card.getAttribute('data-early') === 'true';
+      let show = true;
+      if (mode === 'red') show = (alert === 'RED');
+      else if (mode === 'flex') show = isFlex;
+      else if (mode === 'early') show = hasEarly;
+      card.classList.toggle('hidden', !show);
+    });
+  }
+</script>
+</body>
+</html>
